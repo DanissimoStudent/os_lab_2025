@@ -7,15 +7,36 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-#define SERV_PORT 10050
-#define BUFSIZE 100
+// #define SERV_PORT 10050
+// #define BUFSIZE 100
+const int ARG_COUNTER = 3;
 #define SADDR struct sockaddr
 
-int main() {
+int main(int argc, char *argv[]) {
+
+  if (argc < ARG_COUNTER) {
+    printf("Too few arguments \n");
+    exit(1);
+  }
+
   const size_t kSize = sizeof(struct sockaddr_in);
 
   int lfd, cfd;
   int nread;
+
+  int SERV_PORT = atoi(argv[1]);
+  int BUFSIZE = atoi(argv[2]);
+
+  if (SERV_PORT == 0) {
+    perror("PORT должен быть натуральным числом!");
+    exit(1);
+  }
+
+  if (BUFSIZE == 0) {
+    perror("BUFSIZE должен быть натуральным числом!");
+    exit(1);
+  }
+
   char buf[BUFSIZE];
   struct sockaddr_in servaddr;
   struct sockaddr_in cliaddr;
@@ -48,7 +69,9 @@ int main() {
       exit(1);
     }
     printf("connection established\n");
-
+    
+    // Через read в массив buf считываем данные от клиента, а потом с помощью write выводим эти данные в консоль.
+    // nread - количество реально прочитанные байт
     while ((nread = read(cfd, buf, BUFSIZE)) > 0) {
       write(1, &buf, nread);
     }

@@ -8,13 +8,33 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-#define SERV_PORT 20001
-#define BUFSIZE 1024
+// #define SERV_PORT 20001
+// #define BUFSIZE 1024
+const int ARG_COUNTER = 3;
 #define SADDR struct sockaddr
 #define SLEN sizeof(struct sockaddr_in)
 
-int main() {
+int main(int argc, char **argv) {
   int sockfd, n;
+
+    if (argc != ARG_COUNTER) {
+    printf("usage: client <IPaddress of server>\n");
+    exit(1);
+  }
+
+  int SERV_PORT = atoi(argv[1]);
+  int BUFSIZE = atoi(argv[2]);
+
+  if (SERV_PORT == 0) {
+    perror("PORT должен быть натуральным числом!");
+    exit(1);
+  }
+
+  if (BUFSIZE == 0) {
+    perror("BUFSIZE должен быть натуральным числом!");
+    exit(1);
+  }
+
   char mesg[BUFSIZE], ipadr[16];
   struct sockaddr_in servaddr;
   struct sockaddr_in cliaddr;
