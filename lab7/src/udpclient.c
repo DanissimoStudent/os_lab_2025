@@ -9,8 +9,6 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-// #define SERV_PORT 20001
-// #define BUFSIZE 1024
 const int ARG_COUNTER = 4;
 #define SADDR struct sockaddr
 #define SLEN sizeof(struct sockaddr_in)

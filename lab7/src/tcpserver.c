@@ -7,13 +7,11 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-// #define SERV_PORT 10050
-// #define BUFSIZE 100
 const int ARG_COUNTER = 3;
 #define SADDR struct sockaddr
 
 int main(int argc, char *argv[]) {
-
+  printf("SERVER\n");
   if (argc < ARG_COUNTER) {
     printf("Too few arguments \n");
     exit(1);
