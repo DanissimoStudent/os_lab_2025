@@ -90,7 +90,7 @@ class BenchmarkBase(ABC):
         # Перцентили (p95 и p99)
         if num_ops >= 2:
             # Разбиваем выборку на n равных интервалов
-            quantiles = statistics.quantiles(self.latencies, n=self.quantity)
+            quantiles = statistics.quantiles(self.latencies, n=100)
             latency_p95_ms = quantiles[94]  # индекс 94 соответствует 95-му перцентилю
             latency_p99_ms = quantiles[98]  # индекс 98 соответствует 99-му перцентилю
         else:
