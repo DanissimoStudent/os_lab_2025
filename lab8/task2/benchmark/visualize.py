@@ -66,3 +66,41 @@ def plot_latency_percentiles(results: dict, output_path: str):
     plt.tight_layout()
     plt.savefig(output_path, dpi=150)
     plt.close()
+
+def plot_iops_comparison(results: dict, output_path: str):
+    '''Столбчатая диаграмма IOPS'''
+    output_path = RES_DIR + output_path
+    
+    storage_types = list(results.keys())
+    iops_values = [r['iops'] for r in results.values()]
+
+    plt.figure(figsize=(10, 6))
+    bars = plt.bar(
+        storage_types, 
+        iops_values, 
+        color=['#2ecc71', '#3498db', '#e74c3c', '#9b59b6'][:len(storage_types)]
+    )
+
+    plt.xlabel('Storage Type')
+    plt.ylabel('IOPS (Operations/sec)')
+    plt.title('IOPS Comparison')
+    plt.grid(axis='y', linestyle='--', alpha=0.5)
+
+    max_val = max(iops_values) if iops_values else 0
+    offset = max_val * 0.02 if max_val > 0 else 0.5
+    plt.ylim(0, max_val * 1.15 if max_val > 0 else 1)
+
+    for bar, val in zip(bars, iops_values):
+        label = f'{val:,.1f}' if val >= 10 else f'{val:.1f}'
+        plt.text(
+            bar.get_x() + bar.get_width() / 2, 
+            bar.get_height() + offset,
+            label, 
+            ha='center', 
+            va='bottom',
+            fontweight='bold'
+        )
+
+    plt.tight_layout()
+    plt.savefig(output_path, dpi=150)
+    plt.close()

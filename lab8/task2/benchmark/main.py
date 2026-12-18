@@ -19,6 +19,9 @@ def craft_bars(result_json_s3fs, result_json_goofys, result_json_native, bench_m
         # Cравнение latency с перцентилями
         visualize.plot_latency_percentiles(results, 'latency percentiles сomparison ' + bench_method)
 
+        # Сравнние IOPS для разных инструментов
+        visualize.plot_iops_comparison(results, 'iops сomparison ' + bench_method)
+
 print("""1. Sequential Write
 2. Sequential Read
 3. Random I/O

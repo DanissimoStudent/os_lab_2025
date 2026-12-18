@@ -1,9 +1,9 @@
 {
     "name": "native",
-    "throughput_mbps": 1.64,
-    "iops": 419.68,
-    "latency_avg_ms": 2.38,
-    "latency_p95_ms": 3.17,
-    "latency_p99_ms": 4.39,
+    "throughput_mbps": 0.0,
+    "iops": 96.85,
+    "latency_avg_ms": 10.33,
+    "latency_p95_ms": 14.87,
+    "latency_p99_ms": 40.08,
     "errors": 0
 }

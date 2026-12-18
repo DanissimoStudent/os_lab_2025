@@ -1,9 +1,9 @@
 {
     "name": "s3fs",
-    "throughput_mbps": 0.43,
-    "iops": 110.0,
-    "latency_avg_ms": 9.09,
-    "latency_p95_ms": 14.75,
-    "latency_p99_ms": 19.99,
+    "throughput_mbps": 0.0,
+    "iops": 833.96,
+    "latency_avg_ms": 1.2,
+    "latency_p95_ms": 1.79,
+    "latency_p99_ms": 6.92,
     "errors": 0
 }

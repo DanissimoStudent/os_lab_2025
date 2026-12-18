@@ -1,9 +1,9 @@
 {
     "name": "goofys",
-    "throughput_mbps": 3.6,
-    "iops": 922.32,
-    "latency_avg_ms": 1.08,
-    "latency_p95_ms": 5.25,
-    "latency_p99_ms": 9.02,
+    "throughput_mbps": 0.0,
+    "iops": 159.15,
+    "latency_avg_ms": 6.28,
+    "latency_p95_ms": 8.25,
+    "latency_p99_ms": 15.78,
     "errors": 0
 }

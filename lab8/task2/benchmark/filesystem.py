@@ -43,6 +43,7 @@ class BenchmarkFsSequentialWrite(BenchmarkBase):
             # Заполням файл мусорными данными (1 Мб)
             with open(self.filenames[self.currebt_file_index], "wb") as f:
                 f.write(self.data)
+                os.fsync(f.fileno())
             return self.size
         
         except IndexError as ex:
